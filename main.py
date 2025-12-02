@@ -82,9 +82,94 @@ async def index():
       button { padding: 10px 14px; border: none; border-radius: 6px; background: #0b74de; color: white; cursor: pointer; }
       pre { white-space: pre-wrap; background: #fafafa; border: 1px solid #eee; padding: 12px; border-radius: 6px; }
       label { display: block; margin-top: 8px; }
+
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=80')
+          no-repeat center center fixed;
+        background-size: cover;
+      }
+
+      /* Dark overlay to improve readability */
+      .overlay {
+        background: rgba(0,0,0,0.45);
+        backdrop-filter: blur(2px);
+        width: 100%;
+        min-height: 100vh;
+        padding: 40px 16px;
+        box-sizing: border-box;
+      }
+
+      /* Glass card */
+      .card {
+        max-width: 750px;
+        margin: 0 auto;
+        background: rgba(255,255,255,0.15);
+        backdrop-filter: blur(12px);
+        border-radius: 18px;
+        padding: 32px;
+        color: #fff;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+        border: 1px solid rgba(255,255,255,0.2);
+      }
+
+      h1 {
+        font-size: 32px;
+        margin-top: 0;
+        text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+      }
+
+      label {
+        display: block;
+        margin-top: 12px;
+        font-weight: bold;
+      }
+
+      input[type=text] {
+        width: 100%;
+        padding: 10px 12px;
+        margin-top: 6px;
+        border-radius: 8px;
+        border: none;
+        outline: none;
+        background: rgba(255,255,255,0.85);
+        font-size: 16px;
+      }
+
+      button {
+        padding: 12px 18px;
+        margin-top: 16px;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #ff8a00, #e52e71);
+        color: #fff;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.25s ease;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+      }
+
+      pre {
+        white-space: pre-wrap;
+        margin-top: 20px;
+        background: rgba(0,0,0,0.55);
+        border-radius: 10px;
+        padding: 16px;
+        font-size: 15px;
+        color: #f3f3f3;
+        border: 1px solid rgba(255,255,255,0.15);
+        box-shadow: inset 0 0 10px rgba(0,0,0,0.3);
+      }
     </style>
   </head>
   <body>
+    <div class="overlay">
     <h1>CrewAI — 3-Ingredient Recipe</h1>
     <p>Enter up to 3 ingredients and optionally add constraints (e.g., "vegan", "gluten-free").</p>
     
@@ -101,7 +186,7 @@ async def index():
 
     <h3>Output</h3>
     <pre id="out">No recipe generated yet.</pre>
-
+    </div>
     <script>
       const f = document.getElementById('f');
       const out = document.getElementById('out');
