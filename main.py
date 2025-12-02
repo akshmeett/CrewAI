@@ -170,22 +170,24 @@ async def index():
   </head>
   <body>
     <div class="overlay">
-    <h1>CrewAI — 3-Ingredient Recipe</h1>
-    <p>Enter up to 3 ingredients and optionally add constraints (e.g., "vegan", "gluten-free").</p>
-    
-    <form id="f">
-      <label>Ingredient 1: <input type="text" name="i1" placeholder="e.g., paneer" /></label>
-      <label>Ingredient 2: <input type="text" name="i2" placeholder="e.g., spinach" /></label>
-      <label>Ingredient 3: <input type="text" name="i3" placeholder="e.g., garlic" /></label>
-      <label>Constraints (optional): <input type="text" name="cons" placeholder="e.g., Indian, vegetarian" /></label>
-
-      <div style="margin-top:12px">
-        <button id="go" type="submit">Generate Recipe</button>
-      </div>
-    </form>
-
-    <h3>Output</h3>
-    <pre id="out">No recipe generated yet.</pre>
+        <div class="card">
+            <h1>CrewAI — 3-Ingredient Recipe</h1>
+            <p>Enter up to 3 ingredients and optionally add constraints (e.g., "vegan", "gluten-free").</p>
+            
+            <form id="f">
+              <label>Ingredient 1: <input type="text" name="i1" placeholder="e.g., paneer" /></label>
+              <label>Ingredient 2: <input type="text" name="i2" placeholder="e.g., spinach" /></label>
+              <label>Ingredient 3: <input type="text" name="i3" placeholder="e.g., garlic" /></label>
+              <label>Constraints (optional): <input type="text" name="cons" placeholder="e.g., Indian, vegetarian" /></label>
+        
+              <div style="margin-top:12px">
+                <button id="go" type="submit">Generate Recipe</button>
+              </div>
+            </form>
+        
+            <h3>Output</h3>
+            <pre id="out">No recipe generated yet.</pre>
+        </div>
     </div>
     <script>
       const f = document.getElementById('f');
